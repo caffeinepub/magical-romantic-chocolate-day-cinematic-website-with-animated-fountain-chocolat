@@ -1,0 +1,345 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Chocolate Day cinematic single-page experience (fountain, chocolate rain, love gallery)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply a cohesive premium Chocolate Day fantasy theme (palette, typography, glow, sparkles/hearts) across the whole site with mobile-consistent styling.",
+      "acceptanceCriteria": [
+        "A single, coherent theme is applied across all sections (hero, 3D/interactive scene, gallery, footer) with cocoa brown + molten gold + soft pink accents.",
+        "Hero typography uses an elegant cursive style distinct from body text.",
+        "Floating hearts/sparkles and glow effects are visible but not distracting, and performance remains smooth on mobile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global theme tokens (CSS variables for cocoa brown/molten gold/soft pink), base typography rules (body vs. cursive hero display), cinematic glow utilities, and responsive defaults; include reduced-motion fallbacks for animated effects."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with Chocolate Day palette aliases, glow/shadow presets, and any custom animations needed for sparkles/hearts; keep configuration consistent with global CSS variables."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add an elegant cursive display font (e.g., via a font link) for the hero and ensure the document metadata supports the premium cinematic theme."
+        },
+        {
+          "path": "frontend/src/components/Ambient/AmbientOverlay.tsx",
+          "operation": "create",
+          "description": "Create an ambient overlay layer that renders subtle floating hearts/sparkles and glow ambience on top of the page content; use generated sprite sheets for visuals. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root single-page layout that composes the hero, fountain, rain, gallery, premium showcase, and footer sections under a consistent themed background and typography; include the ambient overlay layer."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement the top hero section with the exact headline/subtitle text and three interactive CTA buttons with exact labels.",
+      "acceptanceCriteria": [
+        "Hero headline text is exactly:\n“Happy Chocolate Day ❤️\nMy Lovely Good Madam” (including line break).",
+        "Subtitle text is exactly: “Every stream of chocolate carries my love to you.”",
+        "All three buttons are present with the exact labels and are clickable on desktop and mobile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Hero/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create the hero section with the exact headline/subtitle text, premium romantic layout, and three CTAs labeled exactly as required; use shadcn-ui Button for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire HeroSection into the top of the page and connect CTA click handlers to scroll/focus behaviors (rain toggle, fountain focus, pick-your-sweet reveal)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add a grand live chocolate fountain centerpiece with clear continuous flowing motion, glossy shine, and a CTA that focuses the user on the fountain.",
+      "acceptanceCriteria": [
+        "A fountain scene is visible that clearly communicates continuously flowing liquid chocolate (motion is obvious, not a static image).",
+        "Chocolate surface/flow has a glossy/shiny appearance and animated ripples/pouring behavior.",
+        "“🤎 Watch the Fountain” CTA brings the user’s focus to the fountain (e.g., scroll/jump to section, highlight, or camera focus) in a way that is noticeable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Fountain/ChocolateFountainScene.tsx",
+          "operation": "create",
+          "description": "Implement a cinematic animated chocolate fountain scene (2D canvas-based) featuring pouring/rippling motion and glossy highlights; expose an imperative 'focus/highlight' behavior for the Watch the Fountain CTA."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Place the fountain section as the page centerpiece and connect the “🤎 Watch the Fountain” CTA to scroll to the section and trigger a noticeable highlight/focus animation state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement toggleable Chocolate Rain mode with dreamy slow physics, glossy reflections, and five distinct chocolate types (dark, milk, white, caramel, hazelnut).",
+      "acceptanceCriteria": [
+        "Clicking “🍫 Start Chocolate Rain” toggles chocolate rain mode on/off (or start with a clear way to stop/pause).",
+        "At least five visually distinct rain types exist: dark, milk, white, caramel, hazelnut (distinct color/material).",
+        "Rain motion feels slow/dreamy (not fast/harsh), and materials appear glossy/reflective.",
+        "Works on mobile without severe stutter (no persistent blocking or unusable UI)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Rain/ChocolateRainLayer.tsx",
+          "operation": "create",
+          "description": "Create a full-width cinematic chocolate rain layer (2D canvas-based) with start/stop control, slow dreamy falling motion, and five distinct chocolate material styles (dark/milk/white/caramel/hazelnut) with glossy shading."
+        },
+        {
+          "path": "frontend/src/hooks/useChocolateRain.ts",
+          "operation": "create",
+          "description": "Add a hook to manage rain state, intensity, and lifecycle (start/stop), designed to be mobile-friendly and compatible with reduced-motion and performance mode."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the “🍫 Start Chocolate Rain” CTA to toggle Chocolate Rain mode and ensure it remains usable on touch devices while animations are running."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add impact interactions for chocolate rain (splashes on hit) and reactive ambient glow/sparkles that subtly intensify during rain.",
+      "acceptanceCriteria": [
+        "When rain is active, impacts create visible splash effects (particle/sprite/mesh-based) at hit points.",
+        "Splash effects feel thematically consistent (chocolate-colored, glossy highlights) and do not overwhelm the scene.",
+        "Glow/sparkle ambience is present and subtly reactive during rain mode."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Rain/ChocolateSplashFX.tsx",
+          "operation": "create",
+          "description": "Implement splash effects triggered by rain impacts using lightweight particles/sprites with chocolate-toned glossy highlights; provide controls for effect intensity to avoid overwhelming the scene."
+        },
+        {
+          "path": "frontend/src/components/Ambient/AmbientOverlay.tsx",
+          "operation": "modify",
+          "description": "Make sparkles/glow ambience subtly reactive to rain mode and impact events; use the generated sparkle sprite sheet at frontend/public/assets/generated/sparkle-sprites.dim_512x512.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Rain/ChocolateRainLayer.tsx",
+          "operation": "modify",
+          "description": "Emit impact events and coordinate with ChocolateSplashFX to render splashes at hit points; keep timing and intensity dreamy and performant on mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create an interactive Chocolate Love Gallery with clickable chocolate items that open a glowing love card overlay containing exact mapped romantic names and a short chocolate history snippet.",
+      "acceptanceCriteria": [
+        "Gallery shows at least 4 items: Dark, Milk, White, Hazelnut chocolates.",
+        "Clicking each item opens a glowing romantic love card overlay that contains the exact mapped phrase for that chocolate.",
+        "Each opened card includes a short “history” snippet (a few sentences) relevant to that chocolate type.",
+        "Cards are closable, accessible on mobile (fits screen, scrolls if needed), and do not trap the user."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Gallery/ChocolateLoveGallery.tsx",
+          "operation": "create",
+          "description": "Build the gallery grid/list with 4 items (Dark/Milk/White/Hazelnut), each opening a glowing modal love card with the exact mapped phrase and a short history snippet; use shadcn-ui Dialog for accessible overlay behavior. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Gallery/LoveCardModal.tsx",
+          "operation": "create",
+          "description": "Create a themed, mobile-friendly love card modal (glow, sparkles accents) that supports close actions, scrollable content, and does not trap the user; composed using shadcn-ui Dialog primitives. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Chocolate Love Gallery section into the single-page flow and connect selection events for later use by the “❤️ Pick Your Sweet” gift reveal."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add a Premium Famous Chocolates showcase for five brands with luxury visuals, origin, short history, and a romantic message; responsive premium layout.",
+      "acceptanceCriteria": [
+        "All five brands are present with their names clearly shown.",
+        "Each brand card shows (1) an image/visual, (2) country of origin, (3) 2–3 lines of history text, (4) a romantic message line.",
+        "Layout is responsive (grid on desktop, stacked or carousel-like on mobile) and maintains a premium look (spacing, typography, glow accents)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Showcase/PremiumFamousChocolates.tsx",
+          "operation": "create",
+          "description": "Implement the five-brand premium showcase with luxurious static visuals, country of origin, 2–3 lines of history, and a romantic message per brand; use responsive layout and themed glow accents."
+        },
+        {
+          "path": "frontend/src/components/Showcase/PremiumChocolateCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable premium product card component with image, origin, history (2–3 lines), and romantic message; consider composing shadcn-ui Card for consistent spacing/typography. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add the Premium Famous Chocolates section after the interactive sections and ensure scroll/focus order remains smooth on mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add heart particle click effects for key interactions and implement a glowing gift reveal when a chocolate is chosen via “❤️ Pick Your Sweet”.",
+      "acceptanceCriteria": [
+        "Clicking gallery chocolates and/or CTAs triggers visible heart particle bursts.",
+        "Using “❤️ Pick Your Sweet” results in a clear “chosen chocolate” moment with a glowing gift reveal animation/state.",
+        "Animations are smooth and do not block navigation; they work on touch devices."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Particles/HeartBurst.tsx",
+          "operation": "create",
+          "description": "Create a lightweight heart particle burst effect for click/tap interactions; use the generated heart sprite sheet at frontend/public/assets/generated/heart-sprites.dim_512x512.png and ensure touch-friendly triggering. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/GiftReveal/GlowingGiftReveal.tsx",
+          "operation": "create",
+          "description": "Implement the glowing gift reveal animation/state that highlights the currently chosen chocolate (from gallery selection or a default) when “❤️ Pick Your Sweet” is used; keep it cinematic and non-blocking."
+        },
+        {
+          "path": "frontend/src/components/Hero/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Trigger HeartBurst on CTA clicks and wire “❤️ Pick Your Sweet” to initiate the gift reveal flow (scroll/focus to reveal + animate). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Gallery/ChocolateLoveGallery.tsx",
+          "operation": "modify",
+          "description": "Trigger HeartBurst on chocolate item selection and expose the last-selected chocolate so the gift reveal can highlight it. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Coordinate global chosen-chocolate state and ensure the gift reveal is reachable via the “❤️ Pick Your Sweet” CTA without adding new top-level routes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add a golden-glow themed footer with the exact closing line.",
+      "acceptanceCriteria": [
+        "Footer text matches exactly: “Forever yours, flowing endlessly like chocolate 💋”.",
+        "Footer has a noticeable golden glow aesthetic consistent with the rest of the site.",
+        "Footer is readable on mobile and does not overlap other content."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Footer/ChocolateFooter.tsx",
+          "operation": "create",
+          "description": "Create a themed footer with a golden glow treatment and render the exact closing line text with responsive spacing and readability."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Place the footer at the bottom of the single-page layout and ensure it does not overlap interactive canvas layers."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Ensure mobile-first responsiveness, high frame-rate feel, and graceful degradation via reduced intensity modes for animations/particles/rain.",
+      "acceptanceCriteria": [
+        "Site is usable and visually coherent on common mobile viewport widths without horizontal scrolling.",
+        "Interactive modes (fountain animation, rain, particles) remain responsive; if performance drops, intensity can be reduced automatically or via a lightweight toggle while preserving core visuals.",
+        "No critical UI elements become unreachable while animations are running."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePerformanceMode.ts",
+          "operation": "create",
+          "description": "Implement a small performance mode controller that considers reduced-motion preferences and lightweight heuristics (e.g., device constraints) to scale down particle counts, rain density, and post-glow intensity while preserving core visuals."
+        },
+        {
+          "path": "frontend/src/components/Controls/EffectsQualityToggle.tsx",
+          "operation": "create",
+          "description": "Add an unobtrusive UI control to reduce animation intensity (e.g., effects quality) for lower-power devices; use shadcn-ui Switch/Toggle components if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Rain/ChocolateRainLayer.tsx",
+          "operation": "modify",
+          "description": "Respect performance mode settings to reduce rain density, spawn rate, and reflection complexity to keep UI responsive on mobile."
+        },
+        {
+          "path": "frontend/src/components/Ambient/AmbientOverlay.tsx",
+          "operation": "modify",
+          "description": "Scale ambient particle counts and animation speed based on performance mode and reduced-motion settings; keep the look coherent when effects are reduced."
+        },
+        {
+          "path": "frontend/src/components/Fountain/ChocolateFountainScene.tsx",
+          "operation": "modify",
+          "description": "Provide quality tiers for fountain animation (e.g., fewer particles/ripples) to maintain a high frame-rate feel on lower-power devices."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire performance mode into all animated sections and place the effects quality toggle in a non-intrusive area without introducing new routes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add required generated static images under frontend/public/assets/generated and use them in the Premium Famous Chocolates showcase and ambient effects (no backend image fetching).",
+      "acceptanceCriteria": [
+        "All required generated images are placed under frontend/public/assets/generated and referenced directly by the frontend.",
+        "The premium chocolate cards visibly use the provided/generate product visuals (not empty placeholders).",
+        "No backend endpoints are used to serve or proxy these static images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/ferrero-rocher-visual.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated image asset as a static file for direct frontend usage."
+        },
+        {
+          "path": "frontend/public/assets/generated/lindt-lindor-visual.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated image asset as a static file for direct frontend usage."
+        },
+        {
+          "path": "frontend/public/assets/generated/toblerone-visual.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated image asset as a static file for direct frontend usage."
+        },
+        {
+          "path": "frontend/public/assets/generated/cadbury-dairy-milk-visual.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated image asset as a static file for direct frontend usage."
+        },
+        {
+          "path": "frontend/public/assets/generated/hersheys-kisses-visual.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated image asset as a static file for direct frontend usage."
+        },
+        {
+          "path": "frontend/public/assets/generated/sparkle-sprites.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated sprite sheet for sparkle particles as a static file for direct frontend usage."
+        },
+        {
+          "path": "frontend/public/assets/generated/heart-sprites.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated sprite sheet for heart particles as a static file for direct frontend usage."
+        },
+        {
+          "path": "frontend/src/components/Showcase/PremiumFamousChocolates.tsx",
+          "operation": "modify",
+          "description": "Reference the static product visuals from frontend/public/assets/generated/ferrero-rocher-visual.dim_1024x1024.png, frontend/public/assets/generated/lindt-lindor-visual.dim_1024x1024.png, frontend/public/assets/generated/toblerone-visual.dim_1024x1024.png, frontend/public/assets/generated/cadbury-dairy-milk-visual.dim_1024x1024.png, and frontend/public/assets/generated/hersheys-kisses-visual.dim_1024x1024.png directly in the UI (no backend fetching)."
+        },
+        {
+          "path": "frontend/src/components/Ambient/AmbientOverlay.tsx",
+          "operation": "modify",
+          "description": "Wire the generated particle sprite sheets into ambient rendering using frontend/public/assets/generated/sparkle-sprites.dim_512x512.png and frontend/public/assets/generated/heart-sprites.dim_512x512.png (no backend fetching). Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

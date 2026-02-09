@@ -1,0 +1,57 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T18:44:03.167Z",
+  "summary": "Diff adds a new single-page romantic Chocolate Day site structure (hero, animated fountain canvas, optional rain layer, gallery with modal, premium showcase, footer), plus ambient heart/sparkle overlay and a low-performance toggle. One clear mismatch is the hero CTA label for the rain button, which is not always the exact required text.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Hero must include three CTA buttons labeled exactly: “🍫 Start Chocolate Rain”, “🤎 Watch the Fountain”, “❤️ Pick Your Sweet”.",
+      "reason": "The rain CTA label changes to “Stop Chocolate Rain” when active, so it is not always the exact required label.",
+      "evidence": [
+        "frontend/src/components/Hero/HeroSection.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity / authenticated actor plumbing (hooks referencing Internet Identity and identity-based actor creation).",
+      "reason": "BuildRequest explicitly lists Internet Identity authentication/user accounts as non-goals; the diff includes identity/actor logic beyond what is needed for a static cinematic site.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Ambient/AmbientOverlay.tsx",
+    "frontend/src/components/Controls/EffectsQualityToggle.tsx",
+    "frontend/src/components/Footer/ChocolateFooter.tsx",
+    "frontend/src/components/Fountain/ChocolateFountainScene.tsx",
+    "frontend/src/components/Gallery/ChocolateLoveGallery.tsx",
+    "frontend/src/components/Gallery/LoveCardModal.tsx",
+    "frontend/src/components/GiftReveal/GlowingGiftReveal.tsx",
+    "frontend/src/components/Hero/HeroSection.tsx",
+    "frontend/src/components/Particles/HeartBurst.tsx",
+    "frontend/src/components/Rain/ChocolateRainLayer.tsx",
+    "frontend/src/components/Rain/ChocolateSplashFX.tsx",
+    "frontend/src/components/Showcase/PremiumChocolateCard.tsx",
+    "frontend/src/components/Showcase/PremiumFamousChocolates.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useChocolateRain.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePerformanceMode.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

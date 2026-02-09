@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a magical, romantic Chocolate Day themed website with a premium fantasy atmosphere featuring animated chocolate fountains, optional interactive chocolate rain, a hero message, interactive buttons, and an interactive chocolate love gallery with romantic cards and premium chocolate showcases; mobile-friendly, cinematic and Instagram-worthy.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Luxurious product visual of Ferrero Rocher chocolates on a premium dark background with warm golden highlights (ferrero-rocher-visual.dim_1024x1024.png)\n- Luxurious product visual of Lindt Lindor truffles with glossy wrapper sheen and soft pink highlights (lindt-lindor-visual.dim_1024x1024.png)\n- Luxurious product visual of Toblerone chocolate with cinematic lighting and molten-gold glow accents (toblerone-visual.dim_1024x1024.png)\n- Luxurious product visual of Cadbury Dairy Milk bar with premium romantic lighting and cocoa-brown backdrop (cadbury-dairy-milk-visual.dim_1024x1024.png)\n- Luxurious product visual of Hershey’s Kisses with glossy reflections and dreamy bokeh sparkles (hersheys-kisses-visual.dim_1024x1024.png)\n- Seamless romantic sparkle particle sprite sheet with warm gold/pink tones (sparkle-sprites.dim_512x512.png)\n- Seamless floating heart particle sprite sheet in soft pink with subtle glow (heart-sprites.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-cohesive-premium-chocolate-day-fantasy-visual-theme-across-the-entire-site-using-a-warm-palette-cocoa-brown-molten-gold-soft-pink-highlights-elegant-romantic-typography-including-a-cursive-display-font-for-the-hero-cinematic-glow-sparkles-and-floating-hearts-ensure-the-theme-is-consistent-on-desktop-and-mobile",
+      "title": "Create a cohesive premium “Chocolate Day” fantasy visual theme across the entire site using a warm palette (cocoa brown, molten gold, soft pink highlights), elegant romantic typography (including a cursive display font for the hero), cinematic glow, sparkles, and floating hearts; ensure the theme is consistent on desktop and mobile.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-top-hero-section-that-displays-the-exact-headline-and-subtitle-text-provided-styled-in-elegant-cursive-and-premium-romantic-layout-followed-by-three-interactive-cta-buttons-labeled-exactly-start-chocolate-rain-watch-the-fountain-pick-your-sweet",
+      "title": "Implement a top hero section that displays the exact headline and subtitle text provided, styled in elegant cursive and premium romantic layout, followed by three interactive CTA buttons labeled exactly: “🍫 Start Chocolate Rain”, “🤎 Watch the Fountain”, “❤️ Pick Your Sweet”.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-grand-live-chocolate-fountain-visual-as-the-centerpiece-of-the-page-with-visibly-flowing-liquid-chocolate-motion-pouring-rippling-shining-presented-in-a-cinematic-dreamy-manner-consistent-with-the-theme",
+      "title": "Add a “grand live chocolate fountain” visual as the centerpiece of the page, with visibly flowing liquid chocolate motion (pouring, rippling, shining), presented in a cinematic, dreamy manner consistent with the theme.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-optional-interactive-chocolate-rain-mode-that-can-be-started-stopped-from-the-start-chocolate-rain-button-rain-should-fall-from-the-sky-with-slow-dreamy-physics-and-glossy-reflections-and-include-different-chocolate-types-dark-milk-white-caramel-hazelnut",
+      "title": "Implement an optional interactive “Chocolate Rain” mode that can be started/stopped from the “🍫 Start Chocolate Rain” button; rain should fall from the sky with slow, dreamy physics and glossy reflections, and include different chocolate types: dark, milk, white, caramel, hazelnut.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-impact-interactions-for-chocolate-rain-visible-splashes-when-droplets-hit-surfaces-plus-ambient-sparkles-cinematic-glow-that-intensifies-subtly-during-interactions",
+      "title": "Add impact interactions for chocolate rain: visible splashes when droplets hit surfaces, plus ambient sparkles/cinematic glow that intensifies subtly during interactions.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-interactive-chocolate-love-gallery-section-containing-the-provided-chocolate-to-romantic-name-mapping-items-dark-milk-white-hazelnut-each-item-must-be-clickable-and-open-a-glowing-romantic-love-card-modal-or-overlay-that-shows-the-mapped-romantic-name-and-a-small-history-of-that-chocolate",
+      "title": "Create an interactive “Chocolate Love Gallery” section containing the provided chocolate-to-romantic-name mapping items (Dark, Milk, White, Hazelnut). Each item must be clickable and open a glowing romantic love card (modal or overlay) that shows the mapped romantic name and a small history of that chocolate.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-premium-famous-chocolates-showcase-featuring-ferrero-rocher-lindt-lindor-toblerone-cadbury-dairy-milk-hershey-s-kisses-for-each-display-a-luxurious-product-visual-country-of-origin-2-3-lines-of-history-and-a-romantic-message-in-the-style-of-like-this-chocolate-i-melt-whenever-you-come-close",
+      "title": "Add a “Premium Famous Chocolates” showcase featuring: Ferrero Rocher, Lindt Lindor, Toblerone, Cadbury Dairy Milk, Hershey’s Kisses. For each, display: a luxurious product visual, country of origin, 2–3 lines of history, and a romantic message in the style of “Like this chocolate, I melt whenever you come close.”",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-interaction-effects-heart-particles-on-clicks-for-gallery-chocolate-selections-and-key-ctas-and-a-glowing-gift-reveal-animation-when-a-chocolate-is-chosen-via-pick-your-sweet-e-g-selecting-from-the-gallery-and-revealing-a-highlighted-card-gift-like-reveal-state",
+      "title": "Implement interaction effects: heart particles on clicks (for gallery/chocolate selections and key CTAs) and a “glowing gift reveal” animation when a chocolate is chosen via “❤️ Pick Your Sweet” (e.g., selecting from the gallery and revealing a highlighted card/gift-like reveal state).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-footer-styled-with-a-golden-glow-that-displays-the-exact-closing-line-forever-yours-flowing-endlessly-like-chocolate",
+      "title": "Add a footer styled with a golden glow that displays the exact closing line: “Forever yours, flowing endlessly like chocolate 💋”.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-overall-ux-quality-mobile-first-responsiveness-high-frame-rate-feel-and-graceful-degradation-for-lower-power-devices-e-g-allow-reducing-intensity-of-particles-rain-while-keeping-the-site-usable-and-visually-coherent",
+      "title": "Ensure overall UX quality: mobile-first responsiveness, high frame-rate feel, and graceful degradation for lower-power devices (e.g., allow reducing intensity of particles/rain while keeping the site usable and visually coherent).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-for-the-premium-chocolate-product-visuals-and-any-supporting-romantic-decorative-assets-store-them-under-frontend-public-assets-generated-and-use-them-in-the-premium-famous-chocolates-showcase-and-gallery-where-appropriate-do-not-fetch-images-via-the-backend",
+      "title": "Add generated static image assets for the premium chocolate product visuals (and any supporting romantic decorative assets), store them under frontend/public/assets/generated, and use them in the Premium Famous Chocolates showcase and gallery where appropriate (do not fetch images via the backend).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Design Chocolate Day premium fantasy website theme (warm cocoa/molten gold/soft pink palette, cinematic glow, floating hearts & sparkles)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Hero section with elegant cursive text, romantic subtitle, and three interactive CTA buttons (Start Chocolate Rain / Watch the Fountain / Pick Your Sweet)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Animated grand chocolate fountains with realistic flowing/pouring/rippling/shining liquid motion",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Optional interactive chocolate rain mode with multiple chocolate types (dark/milk/white/caramel/hazelnut) and slow dreamy physics + glossy reflections",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Interactive Chocolate Love Gallery: chocolates mapped to special names; on click open glowing romantic love card + short history",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Premium famous chocolate showcase (Ferrero Rocher, Lindt Lindor, Toblerone, Cadbury Dairy Milk, Hershey’s Kisses) with product visual, country of origin, 2–3 lines of history, and romantic message",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Immersive animations/interactions: splashes on rain hits, heart particles on clicks, glowing gift reveal when chocolate chosen",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Golden-glow footer with final message and ensure overall site is mobile-friendly, ultra-smooth, high-detail, cinematic/dreamy",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Magical Romantic Chocolate Day cinematic website with animated fountain, chocolate rain, and love gallery",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

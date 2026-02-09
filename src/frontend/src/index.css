@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.625rem;
+        
+        /* Chocolate Day Premium Palette */
+        --background: 0.15 0.02 30;
+        --foreground: 0.95 0.01 50;
+        
+        --card: 0.25 0.03 35;
+        --card-foreground: 0.95 0.01 50;
+        
+        --popover: 0.25 0.03 35;
+        --popover-foreground: 0.95 0.01 50;
+        
+        /* Cocoa Brown Primary */
+        --primary: 0.35 0.08 40;
+        --primary-foreground: 0.98 0.01 50;
+        
+        /* Molten Gold Secondary */
+        --secondary: 0.70 0.15 60;
+        --secondary-foreground: 0.20 0.02 40;
+        
+        /* Soft Pink Accent */
+        --accent: 0.80 0.12 10;
+        --accent-foreground: 0.25 0.03 35;
+        
+        --muted: 0.30 0.03 35;
+        --muted-foreground: 0.65 0.02 40;
+        
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        
+        --border: 0.40 0.05 40;
+        --input: 0.40 0.05 40;
+        --ring: 0.70 0.15 60;
+        
+        /* Chocolate-themed chart colors */
+        --chart-1: 0.35 0.08 40;
+        --chart-2: 0.70 0.15 60;
+        --chart-3: 0.80 0.12 10;
+        --chart-4: 0.50 0.10 45;
+        --chart-5: 0.60 0.12 50;
+    }
+
+    .dark {
+        --background: 0.12 0.02 30;
+        --foreground: 0.95 0.01 50;
+        
+        --card: 0.18 0.03 35;
+        --card-foreground: 0.95 0.01 50;
+        
+        --popover: 0.18 0.03 35;
+        --popover-foreground: 0.95 0.01 50;
+        
+        --primary: 0.70 0.15 60;
+        --primary-foreground: 0.15 0.02 30;
+        
+        --secondary: 0.25 0.03 35;
+        --secondary-foreground: 0.95 0.01 50;
+        
+        --accent: 0.75 0.12 10;
+        --accent-foreground: 0.95 0.01 50;
+        
+        --muted: 0.25 0.03 35;
+        --muted-foreground: 0.60 0.02 40;
+        
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.95 0.01 50;
+        
+        --border: 0.30 0.04 40;
+        --input: 0.30 0.04 40;
+        --ring: 0.70 0.15 60;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    
+    /* Elegant cursive font for hero */
+    .font-cursive {
+        font-family: 'Dancing Script', 'Brush Script MT', cursive;
+    }
+}
+
+@layer utilities {
+    /* Cinematic glow effects */
+    .glow-gold {
+        text-shadow: 0 0 20px oklch(0.70 0.15 60 / 0.6),
+                     0 0 40px oklch(0.70 0.15 60 / 0.4),
+                     0 0 60px oklch(0.70 0.15 60 / 0.2);
+    }
+    
+    .glow-pink {
+        text-shadow: 0 0 20px oklch(0.80 0.12 10 / 0.6),
+                     0 0 40px oklch(0.80 0.12 10 / 0.4);
+    }
+    
+    .glow-box-gold {
+        box-shadow: 0 0 30px oklch(0.70 0.15 60 / 0.3),
+                    0 0 60px oklch(0.70 0.15 60 / 0.2),
+                    inset 0 0 20px oklch(0.70 0.15 60 / 0.1);
+    }
+    
+    .glow-box-pink {
+        box-shadow: 0 0 30px oklch(0.80 0.12 10 / 0.3),
+                    0 0 60px oklch(0.80 0.12 10 / 0.2);
+    }
+    
+    /* Sparkle animation */
+    @keyframes sparkle {
+        0%, 100% { opacity: 0; transform: scale(0); }
+        50% { opacity: 1; transform: scale(1); }
+    }
+    
+    .animate-sparkle {
+        animation: sparkle 2s ease-in-out infinite;
+    }
+    
+    /* Float animation */
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    /* Pulse glow */
+    @keyframes pulse-glow {
+        0%, 100% { 
+            box-shadow: 0 0 20px oklch(0.70 0.15 60 / 0.3);
+        }
+        50% { 
+            box-shadow: 0 0 40px oklch(0.70 0.15 60 / 0.6),
+                        0 0 60px oklch(0.70 0.15 60 / 0.4);
+        }
+    }
+    
+    .animate-pulse-glow {
+        animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    /* Gradient backgrounds */
+    .bg-chocolate-gradient {
+        background: linear-gradient(135deg, 
+            oklch(0.25 0.03 35) 0%, 
+            oklch(0.35 0.08 40) 50%, 
+            oklch(0.25 0.03 35) 100%);
+    }
+    
+    .bg-gold-gradient {
+        background: linear-gradient(135deg, 
+            oklch(0.70 0.15 60) 0%, 
+            oklch(0.80 0.12 50) 100%);
+    }
+    
+    /* Smooth scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Google Fonts import for cursive */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');

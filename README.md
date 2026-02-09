@@ -1,2 +1,3 @@
-# magical-romantic-chocolate-day-cinematic-website-with-animated-fountain-chocolat
-Exported from Caffeine project: Magical Romantic Chocolate Day cinematic website with animated fountain, chocolate rain, and love gallery
+## Magical Romantic Chocolate Day cinematic website with animated fountain, chocolate rain, and love gallery
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

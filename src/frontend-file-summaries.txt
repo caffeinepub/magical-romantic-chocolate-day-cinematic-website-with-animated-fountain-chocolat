@@ -1,0 +1,22 @@
+{
+  "frontend/src/App.tsx": "Main application component that orchestrates the entire Chocolate Day experience with state management for rain, chocolate selection, and gift reveal animations.",
+  "frontend/src/index.css": "Global styles with custom Chocolate Day color palette (cocoa brown, molten gold, soft pink) using OKLCH, cinematic glow utilities, and elegant cursive font integration.",
+  "frontend/index.html": "HTML entry point with Dancing Script cursive font preloaded for the romantic hero typography.",
+  "frontend/src/components/Hero/HeroSection.tsx": "Hero section component with exact headline text, romantic subtitle, three interactive CTA buttons, and heart burst effects on clicks.",
+  "frontend/src/components/Fountain/ChocolateFountainScene.tsx": "Animated chocolate fountain using canvas with flowing particles, glossy effects, ripples, and performance-aware rendering, now with properly initialized animation ref.",
+  "frontend/src/components/Rain/ChocolateRainLayer.tsx": "Interactive chocolate rain layer with five distinct chocolate types (dark, milk, white, caramel, hazelnut) featuring slow dreamy physics and glossy reflections, now with properly initialized animation ref.",
+  "frontend/src/components/Rain/ChocolateSplashFX.tsx": "Splash effect system that creates particle bursts when chocolate rain hits surfaces with chocolate-toned glossy highlights, now with properly typed particles array and initialized animation ref.",
+  "frontend/src/components/Ambient/AmbientOverlay.tsx": "Ambient overlay rendering floating hearts and sparkles that subtly intensify during rain mode with performance-aware particle counts, now with properly initialized animation ref.",
+  "frontend/src/components/Particles/HeartBurst.tsx": "Heart particle burst effect triggered on clicks with animated hearts that explode outward and fade.",
+  "frontend/src/components/Gallery/ChocolateLoveGallery.tsx": "Interactive chocolate gallery with four chocolate types mapped to romantic names, triggering heart bursts and opening love card modals on selection.",
+  "frontend/src/components/Gallery/LoveCardModal.tsx": "Glowing romantic love card modal displaying chocolate history and romantic messages in an accessible dialog with golden glow effects.",
+  "frontend/src/components/Showcase/PremiumFamousChocolates.tsx": "Premium chocolate showcase section displaying five famous chocolate brands in a responsive grid layout.",
+  "frontend/src/components/Showcase/PremiumChocolateCard.tsx": "Reusable premium chocolate card component showing product image, country of origin, history, and romantic message with hover effects.",
+  "frontend/src/components/GiftReveal/GlowingGiftReveal.tsx": "Glowing gift reveal animation overlay that highlights the chosen chocolate with cinematic effects and sparkles.",
+  "frontend/src/components/Footer/ChocolateFooter.tsx": "Golden-glow themed footer with the exact closing romantic message and caffeine.ai attribution.",
+  "frontend/src/components/Controls/EffectsQualityToggle.tsx": "Performance control toggle allowing users to reduce animation intensity for lower-power devices.",
+  "frontend/src/hooks/usePerformanceMode.ts": "Performance mode hook using Zustand for global state management with automatic reduced-motion detection.",
+  "frontend/src/hooks/useChocolateRain.ts": "Chocolate rain state management hook providing start, stop, toggle, and intensity controls.",
+  "frontend/src/hooks/useQueries.ts": "Minimal queries hook file as no backend data operations are needed for this static romantic website.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with Chocolate Day design system (unchanged from template)."
+}
